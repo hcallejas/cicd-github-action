@@ -11,10 +11,10 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 	<configuration-properties doc:name="Configuration properties" doc:id="eea52661-b8eb-4e92-b0f5-f147623aff1a" file="config/${env}-properties.yaml" />
 	<global-property doc:name="Global Property" doc:id="6eef286c-2dd4-4071-8dad-f822995964c7" name="env" value="dev" />
 	<flow name="cicd-github-actionFlow" doc:id="2d12f7f7-e644-42b9-80e9-cb64d53bb1d1" >
-		<http:listener doc:name="Listener" doc:id="dd5e62e4-8841-49c9-8be7-91e9b75d98d8" config-ref="HTTP_Listener_config" path="/test-cicd" outputMimeType="application/json" allowedMethods="GET"/>
-		<ee:transform doc:name="Leer variabels entorno" doc:id="7dd3d002-ec04-4995-8ee8-9ffdcdae6f43" >
-			<ee:message >
-				<ee:set-payload ><![CDATA[%dw 2.0
+		<http:listener doc:name="Listener" doc:id="dd5e62e4-8841-49c9-8be7-91e9b75d98d8" config-ref="HTTP_Listener_config" path="/test-cicd/*" outputMimeType="application/json" allowedMethods="GET,PUT,POST,PATCH"/>
+		<ee:transform doc:name="Leer variabels entorno" doc:id="7dd3d002-ec04-4995-8ee8-9ffdcdae6f43">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
 output application/json
 ---
 {
@@ -28,5 +28,22 @@ output application/json
 }]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="dffb1bde-be78-45b5-aaa5-b63b2257ddf2" name="cicd-github-action-controller"/>
 	</flow>
+	<sub-flow name="cicd-github-action-controller" doc:id="d1edc61b-b5cf-4029-a355-e34d2a19b2b9" >
+		<choice doc:name="Accion" doc:id="6219b7ee-5158-49d2-8344-66e7f350b50b" >
+			<when expression='#[attributes.method == "POST"]'>
+				<logger level="INFO" doc:name="POST" doc:id="e7683d77-db95-45ab-9149-f7bceca68d25" message="POST" />
+			</when>
+			<when expression='#[attributes.method == "GET"]'>
+				<logger level="INFO" doc:name="GET" doc:id="11274e54-9742-481a-b54b-ac4ef93046ee" message="GET" />
+			</when>
+			<when expression='#[attributes.method == "PUT"]'>
+				<logger level="INFO" doc:name="PUT" doc:id="2d59b1e3-5833-4e53-9192-27a1cd44c4ae" message="PUT" />
+			</when>
+			<otherwise >
+				<logger level="INFO" doc:name="Logger" doc:id="2f7327f6-0514-48ec-b48f-bb2b903ee9c9" />
+			</otherwise>
+		</choice>
+	</sub-flow>
 </mule>
