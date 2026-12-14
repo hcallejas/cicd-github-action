@@ -24,7 +24,7 @@ output application/json
     variableAmbiente: {
         valores: {
             ambiente: p('secure::variables.entorno.ambiente'),
-            valor_encriptado: p('secure::variables.entorno.valor-encriptado'),
+            valor_encriptado: p('secure::variables.entorno.valor_encriptado'),
             test_data: "valor variable despliegue 2"
         }
     }
