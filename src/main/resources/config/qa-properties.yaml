@@ -2,4 +2,7 @@ variables:
   entorno:
     ambiente: qa
     valor_encriptado: ""
-    
+servicio:
+  host: "gtd-aria-sapi-svc-dev-jfkoj8.x7qc0y.usa-e1.cloudhub.io"
+  user: "user-aria"
+  password: "![92gLPMNDiv1h6SnIHNX2AciyWZnBRpSX]"   

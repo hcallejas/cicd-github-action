@@ -56,11 +56,11 @@ jobs:
           CONNECTED_APP_CLIENT_ID: ${{ secrets.CONNECTED_APP_CLIENT_ID }}
           CONNECTED_APP_CLIENT_SECRET: ${{ secrets.CONNECTED_APP_CLIENT_SECRET }}
           ANYPOINT_BUSINESS_GROUP_ID: ${{ secrets.ANYPOINT_BUSINESS_GROUP_ID }}
+          KEY_ENCRIPTACION_DEV: ${{secrets.KEY_ENCRIPTACION_DEV}}
           CLOUDHUB_TARGET: ${{ vars.CLOUDHUB_TARGET }}
-          DECRYPTION_KEY: ${{ secrets.DECRYPTION_KEY }}
           ANYPOINT_ENVIRONMENT: DEV
           NUM_REPLICAS: 1
           NUM_VCORES: 0.1
         run: |
-          mvn -B mule:deploy -DmuleDeploy -Denv=dev
+          mvn -B mule:deploy -DmuleDeploy -Denv=dev -Dkeysecret="$KEY_ENCRIPTACION_DEV"
           

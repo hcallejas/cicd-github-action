@@ -1,0 +1,12 @@
+%dw 2.0
+
+type auto_a3cce746_e4c5_4c8c_bb42_fa4db53cf0ad_Input_Payload = {|
+  variableAmbiente: {|
+    valores: {|
+      ambiente: String, 
+      valor_encriptado: String, 
+      test_data: String
+    |}
+  |}
+|}
+

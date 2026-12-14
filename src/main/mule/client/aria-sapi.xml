@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="post-aria-core" doc:id="a3cce746-e4c5-4c8c-bb42-fa4db53cf0ad" >
+		<http:request doc:name="post-aria" doc:id="c97c2522-bb42-47fa-87a3-80ac42a7966c" config-ref="aria-sapi" method="POST" path='#["/billing/v2/core"]'>
+			<http:body ><![CDATA[#[output application/json
+---
+{
+   "rest_call": "get_invoices_to_writeoff_or_dispute_m",
+   "releaseVersion": "59",
+   "output_format": "json",
+   "client_no": "5600025",
+   "auth_key": "b3vx7vphCXrheER3XfaFrQ93mKjrKtDk",
+   "acct_no": "15406341"
+}]]]></http:body>
+		</http:request>
+	</flow>
+</mule>

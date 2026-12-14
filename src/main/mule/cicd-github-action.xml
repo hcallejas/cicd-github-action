@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
-	xmlns="http://www.mulesoft.org/schema/mule/core"
-	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
 	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="11ec9101-a1b2-45d8-982f-009a9a834785" >
 		<http:listener-connection host="0.0.0.0" port="8081"/>
 	</http:listener-config>
-	<configuration-properties doc:name="Configuration properties" doc:id="eea52661-b8eb-4e92-b0f5-f147623aff1a" file="config/${env}-properties.yaml" />
 	<global-property doc:name="Global Property" doc:id="6eef286c-2dd4-4071-8dad-f822995964c7" name="env" value="dev" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="7a57696a-122f-47e5-a7bd-a97bd0887a3f" file="config/${env}-properties.yaml" key="${keysecret}">
+		<secure-properties:encrypt algorithm="Blowfish" />
+	</secure-properties:config>
 	<flow name="cicd-github-actionFlow" doc:id="2d12f7f7-e644-42b9-80e9-cb64d53bb1d1" >
 		<http:listener doc:name="Listener" doc:id="dd5e62e4-8841-49c9-8be7-91e9b75d98d8" config-ref="HTTP_Listener_config" path="/test-cicd/*" outputMimeType="application/json" allowedMethods="GET,PUT,POST,PATCH"/>
 		<ee:transform doc:name="Leer variabels entorno" doc:id="7dd3d002-ec04-4995-8ee8-9ffdcdae6f43">
@@ -34,6 +37,16 @@ output application/json
 		<choice doc:name="Accion" doc:id="6219b7ee-5158-49d2-8344-66e7f350b50b" >
 			<when expression='#[attributes.method == "POST"]'>
 				<logger level="INFO" doc:name="POST" doc:id="e7683d77-db95-45ab-9149-f7bceca68d25" message="POST" />
+				<flow-ref doc:name="Flow Reference" doc:id="b73d4384-b17c-4c22-8e62-d6dc09592b49" name="post-aria-core" target="responseAriaCore"/>
+				<logger level="INFO" doc:name="Logger" doc:id="a3e675d8-7187-47b0-b348-aa548f2681eb" />
+				<ee:transform doc:name="Transform Message" doc:id="adfc3471-ea7e-4cc3-8801-a3a2ff7809c6" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+vars.responseAriaCore]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
 			</when>
 			<when expression='#[attributes.method == "GET"]'>
 				<logger level="INFO" doc:name="GET" doc:id="11274e54-9742-481a-b54b-ac4ef93046ee" message="GET" />

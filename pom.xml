@@ -31,31 +31,32 @@
 				<version>3.2.0</version>
 			</plugin>
 			<plugin>
-			    <groupId>org.mule.tools.maven</groupId>
-			    <artifactId>mule-maven-plugin</artifactId>
-			    <version>${mule.maven.plugin.version}</version>
-			    <extensions>true</extensions>
-			    <configuration>
-			        <cloudhub2Deployment>
-			            <uri>https://anypoint.mulesoft.com</uri>
-			            <provider>MC</provider>
-			            <environment>${anypoint.environment}</environment>
-			            <businessGroupId>b777f31b-bfde-4965-ba9b-561fc827a578</businessGroupId>
-			            <target>${cloudhub.target}</target>
-			            <applicationName>${cloudhub.application.name}</applicationName>
-			            <replicas>${replicas}</replicas>
-			            <vCores>${vcores}</vCores>
-			            <connectedAppClientId>${anypoint.connectedApp.clientId}</connectedAppClientId>
-			            <connectedAppClientSecret>${anypoint.connectedApp.clientSecret}</connectedAppClientSecret>
-			            <connectedAppGrantType>client_credentials</connectedAppGrantType>
-			            <deploymentSettings>
-                            <generateDefaultPublicUrl>true</generateDefaultPublicUrl>
-                        </deploymentSettings>
-                       <properties>
-						    <env>${env}</env>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>mule-maven-plugin</artifactId>
+				<version>${mule.maven.plugin.version}</version>
+				<extensions>true</extensions>
+				<configuration>
+					<cloudhub2Deployment>
+						<uri>https://anypoint.mulesoft.com</uri>
+						<provider>MC</provider>
+						<environment>${anypoint.environment}</environment>
+						<businessGroupId>b777f31b-bfde-4965-ba9b-561fc827a578</businessGroupId>
+						<target>${cloudhub.target}</target>
+						<applicationName>${cloudhub.application.name}</applicationName>
+						<replicas>${replicas}</replicas>
+						<vCores>${vcores}</vCores>
+						<connectedAppClientId>${anypoint.connectedApp.clientId}</connectedAppClientId>
+						<connectedAppClientSecret>${anypoint.connectedApp.clientSecret}</connectedAppClientSecret>
+						<connectedAppGrantType>client_credentials</connectedAppGrantType>
+						<deploymentSettings>
+							<generateDefaultPublicUrl>true</generateDefaultPublicUrl>
+						</deploymentSettings>
+						<properties>
+							<env>${env}</env>
+							<keysecret>${keysecret}</keysecret>
 						</properties>
-			        </cloudhub2Deployment>
-			    </configuration>
+					</cloudhub2Deployment>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
@@ -71,6 +72,12 @@
 			<groupId>org.mule.connectors</groupId>
 			<artifactId>mule-sockets-connector</artifactId>
 			<version>1.2.7</version>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+		<dependency>
+			<groupId>com.mulesoft.modules</groupId>
+			<artifactId>mule-secure-configuration-property-module</artifactId>
+			<version>1.3.1</version>
 			<classifier>mule-plugin</classifier>
 		</dependency>
 	</dependencies>
@@ -100,18 +107,17 @@
 				<enabled>true</enabled>
 			</snapshots>
 			<releases>
-	            <enabled>true</enabled>
-	        </releases>
+				<enabled>true</enabled>
+			</releases>
 		</pluginRepository>
 	</pluginRepositories>
-	
 	<distributionManagement>
-        <repository>
-            <id>anypoint-exchange-v3</id>
-            <name>Corporate Repository</name>
-            <url>https://maven.anypoint.mulesoft.com/api/v3/organizations/b777f31b-bfde-4965-ba9b-561fc827a578/maven</url>
-            <layout>default</layout>
-        </repository>
-    </distributionManagement>
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<name>Corporate Repository</name>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/b777f31b-bfde-4965-ba9b-561fc827a578/maven</url>
+			<layout>default</layout>
+		</repository>
+	</distributionManagement>
 
 </project>
