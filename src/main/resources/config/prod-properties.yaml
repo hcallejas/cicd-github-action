@@ -1,7 +1,7 @@
 variables:
   entorno:
     ambiente: prod
-    valor_encriptado: ""
+    valor_encriptado: "![WX9936kOqacBrnzz]"
 servicio:
   host: "gtd-aria-sapi-svc-dev-jfkoj8.x7qc0y.usa-e1.cloudhub.io"
   user: "user-aria"
